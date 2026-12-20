@@ -18,3 +18,9 @@ await writeFile(
     exclude: [],
   }),
 );
+
+// Expose only the public Git revision for deployment verification.
+await writeFile(
+  "dist/version.json",
+  JSON.stringify({ revision: process.env.CF_PAGES_COMMIT_SHA || "local" }),
+);
