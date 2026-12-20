@@ -1,0 +1,511 @@
+@font-face {
+  font-family: DM;
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2");
+}
+@font-face {
+  font-family: Serif4;
+  src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2");
+}
+@font-face {
+  font-family: Serif4;
+  font-style: italic;
+  src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-italic.woff2");
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  width: 90%;
+  max-width: 1320px;
+  color: #102f33;
+  font:
+    500 16px DM,
+    sans-serif;
+  --green: #007864;
+}
+.row,
+nav,
+.tools,
+.logo,
+button,
+a,
+span,
+small,
+.controls div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.row {
+  justify-content: space-between;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  transition: 0.2s;
+}
+a:hover,
+button:hover,
+.active,
+.heading a,
+article a {
+  color: var(--green);
+}
+header {
+  height: 92px;
+}
+.logo {
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -1.6px;
+  gap: 6px;
+}
+.logo svg {
+  color: var(--green);
+}
+nav {
+  gap: clamp(18px, 2.6vw, 44px);
+  font-size: 15px;
+  font-weight: 600;
+}
+.active {
+  position: relative;
+}
+.active:after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  background: currentColor;
+  width: 100%;
+  height: 2px;
+}
+.tools {
+  gap: 21px;
+}
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  border-radius: 40px;
+  background: var(--green);
+  color: white;
+  padding: 13px 22px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.btn:hover {
+  background: #06443e;
+  color: white;
+  transform: translateY(-2px);
+}
+.mobile {
+  display: none;
+}
+section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #063735;
+  border-radius: 26px;
+  color: white;
+  padding: clamp(44px, 4.6vw, 75px) 5.2% 99px;
+}
+section:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 24%;
+  background: var(--photo) center 42% / cover;
+  z-index: -2;
+  animation: fade 0.45s;
+}
+@keyframes fade {
+  from {
+    opacity: 0.4;
+  }
+}
+section:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #062f30 5%,
+      #062f30 24%,
+      #062f30eb 31%,
+      #062f3090 47%,
+      transparent 72%
+    ),
+    linear-gradient(transparent 73%, #071f2544);
+  z-index: -1;
+}
+small {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  color: var(--green);
+}
+section small,
+em {
+  color: #adf3d9;
+}
+h1,
+h2,
+h3 {
+  font-family: Serif4, Georgia, serif;
+  font-weight: 550;
+  line-height: 1.09;
+  letter-spacing: -0.045em;
+}
+h1 {
+  font-size: clamp(48px, 5.15vw, 78px);
+  margin: 23px 0 17px;
+  max-width: 58%;
+  font-weight: 500;
+  line-height: 1.02;
+}
+section p {
+  color: #ecf4f3;
+  max-width: 440px;
+  width: 45%;
+  font-size: 18px;
+  line-height: 1.55;
+  margin: 0 0 29px;
+}
+section .btn {
+  background: #adf3d9;
+  color: #073832;
+  padding: 15px 24px;
+  gap: 18px;
+}
+section .btn:hover {
+  background: white;
+}
+.controls {
+  position: absolute;
+  bottom: 29px;
+  left: 5.2%;
+  right: 3%;
+}
+.controls div:first-child button {
+  background: #ffffff70;
+  height: 8px;
+  width: 8px;
+  border-radius: 9px;
+}
+.controls div button.on {
+  background: white;
+  width: 29px;
+}
+.circle {
+  border-radius: 50%;
+  height: 42px;
+  width: 42px;
+  display: inline-flex;
+  justify-content: center;
+  background: white;
+}
+.controls .circle {
+  border: 1px solid #ffffffac;
+  background: #15353844;
+}
+.controls .circle:hover {
+  background: white;
+}
+h2 {
+  font-size: clamp(32px, 2.9vw, 44px);
+  margin: 46px 0 24px;
+}
+.heading {
+  margin: 45px 0 23px;
+}
+.heading h2,
+dialog h2,
+.admin h2 {
+  margin: 0;
+}
+.heading a {
+  font-size: 15px;
+  font-weight: 700;
+}
+.tiles,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+.tiles a {
+  flex-direction: column;
+  justify-content: center;
+  gap: 13px;
+  border-radius: 18px;
+  padding: 23px 5px;
+  background: #e2f5ed;
+  font-weight: 650;
+  text-align: center;
+}
+.tiles b {
+  color: #057c67;
+  display: flex;
+}
+.tiles a:nth-child(6n + 2) {
+  background: #f0ebfd;
+}
+.tiles a:nth-child(6n + 2) b {
+  color: #7951ad;
+}
+.tiles a:nth-child(6n + 3) {
+  background: #fff1db;
+}
+.tiles a:nth-child(6n + 3) b {
+  color: #c46b14;
+}
+.tiles a:nth-child(6n + 4) {
+  background: #e6f2ff;
+}
+.tiles a:nth-child(6n + 4) b {
+  color: #3576bc;
+}
+.tiles a:nth-child(6n + 5) {
+  background: #eceefd;
+}
+.tiles a:nth-child(6n + 5) b {
+  color: #5359aa;
+}
+.tiles a:nth-child(6n + 6) {
+  background: #ffe9e6;
+}
+.tiles a:nth-child(6n + 6) b {
+  color: #cd514e;
+}
+.tiles a:hover,
+.card:hover {
+  transform: translateY(-4px);
+}
+.grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 24px;
+  margin: 20px 0;
+}
+.card {
+  position: relative;
+  transition: 0.25s;
+}
+.card a {
+  display: block;
+}
+.card img,
+article img {
+  width: 100%;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  border-radius: 18px;
+  margin-bottom: 16px;
+}
+.card .circle {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+}
+h3 {
+  font-size: 26px;
+  margin: 10px 0 14px;
+  letter-spacing: -0.025em;
+}
+span,
+footer {
+  font-size: 14px;
+  color: #547071;
+}
+footer {
+  margin: 80px 0 40px;
+  padding-top: 36px;
+  border-top: 1px solid #dde5e3;
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+footer p {
+  width: 100%;
+}
+article {
+  max-width: 740px;
+  margin: 55px auto;
+  line-height: 1.8;
+  font-size: 18px;
+}
+article img {
+  margin: 25px 0 0;
+}
+article button,
+.admin button {
+  display: inline-flex;
+}
+article h2 {
+  font-size: 30px;
+}
+article > h2 {
+  font-size: 46px;
+}
+dialog {
+  border: 0;
+  border-radius: 22px;
+  position: fixed;
+  top: 12%;
+  width: min(92%, 620px);
+  max-height: 78vh;
+  overflow: auto;
+  padding: 32px;
+  box-shadow: 0 0 0 100vmax #062d3188;
+  color: inherit;
+  z-index: 3;
+}
+dialog .tiles {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 25px;
+}
+input:not([type="checkbox"]),
+textarea,
+select {
+  display: block;
+  padding: 14px;
+  border: 1px solid #c1d5cf;
+  font: inherit;
+  border-radius: 10px;
+  width: 100%;
+  margin: 16px 0;
+  color: inherit;
+}
+.admin {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 40px;
+  margin: 35px auto;
+}
+aside {
+  background: #073634;
+  color: white;
+  border-radius: 22px;
+  padding: 28px;
+}
+aside button {
+  width: 100%;
+  margin: 14px 0;
+}
+aside button:hover,
+aside a:hover {
+  color: #acf0d8;
+}
+.entry {
+  width: 100%;
+  border-bottom: 1px solid #dde5e3;
+  text-align: left;
+  padding: 18px 0;
+}
+.admin > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.admin .btn {
+  margin: 10px 0;
+}
+@media (max-width: 1000px) {
+  header nav {
+    display: none;
+  }
+  .mobile {
+    display: flex;
+  }
+  dialog nav {
+    flex-direction: column;
+    align-items: start;
+    margin-top: 24px;
+  }
+  .tiles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  header {
+    height: 74px;
+  }
+  .logo {
+    font-size: 23px;
+  }
+  .logo svg {
+    width: 29px;
+  }
+  .tools {
+    gap: 14px;
+  }
+  .tools .btn {
+    display: none;
+  }
+  section {
+    padding: 180px 24px 84px;
+    border-radius: 20px;
+  }
+  section:before {
+    inset: 0 0 37%;
+    background-position: center 20%;
+  }
+  section:after {
+    background: linear-gradient(transparent 14%, #062f3077 27%, #062f30 61%);
+  }
+  h1 {
+    font-size: clamp(35px, 9vw, 49px);
+    max-width: none;
+    margin: 15px 0;
+  }
+  section p {
+    width: auto;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  .controls {
+    bottom: 20px;
+    right: 20px;
+    left: 24px;
+  }
+  .heading {
+    margin: 32px 0 17px;
+  }
+  .heading h2 {
+    font-size: 26px;
+  }
+  .heading a {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .tiles {
+    gap: 8px;
+  }
+  .tiles a {
+    font-size: 13px;
+    padding: 17px 3px;
+  }
+  .grid,
+  .admin {
+    grid-template-columns: 1fr;
+  }
+  aside button {
+    width: auto;
+    margin: 7px;
+  }
+  dialog .tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  article > h2 {
+    font-size: 36px;
+  }
+}

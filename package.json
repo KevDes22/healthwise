@@ -1,0 +1,30 @@
+{
+  "name": "healthwise",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.mjs",
+    "build": "esbuild app.jsx --bundle --minify --loader:.woff2=file --outfile=public/app.js",
+    "dev": "npm run build && wrangler d1 execute healthwise --local --file schema.sql && wrangler dev"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "dompurify": "^3.5.2",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.94.0",
+    "marked": "^18.4.2",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "wrangler": "^4.176.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
