@@ -7,12 +7,15 @@ const b = await chromium.launch({
 const p = await b.newPage();
 p.on("pageerror", (e) => console.log(e.message));
 p.setDefaultTimeout(4000);
-await p.goto("http://localhost:8787");
+const base = process.env.PAGES_TEST
+  ? "http://localhost:8794"
+  : "http://localhost:8787";
+await p.goto(base);
 await p.waitForSelector("section");
 await p.screenshot({ path: "/tmp/home.png" });
 await p.setViewportSize({ width: 390, height: 844 });
 await p.screenshot({ path: "/tmp/mobile.png" });
-await p.goto("http://localhost:8787/admin");
+await p.goto(base + "/admin");
 await p.fill("[name=name]", "admin");
 await p.fill(
   "[name=key]",
@@ -20,7 +23,6 @@ await p.fill(
 );
 await p.click("form button");
 await p.waitForSelector("aside");
-const base = "http://localhost:8787";
 const image = fs.readFileSync("public/0.webp");
 const upload = await p.request.post(base + "/api/upload", {
   data: image,
@@ -84,7 +86,7 @@ await p.evaluate(
   { run, key: fs.readFileSync(".dev.vars", "utf8").trim().split("=")[1] },
 );
 const guest = await b.newPage();
-await guest.goto("http://localhost:8787/blog/" + run.post.id + "-test");
+await guest.goto(base + "/blog/" + run.post.id + "-test");
 await guest.waitForSelector("article button");
 await p.evaluate(
   (post) =>

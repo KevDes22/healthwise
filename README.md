@@ -40,3 +40,11 @@ Use a new random 32-byte production key. For automatic deployment connect the Gi
 ## Before public release
 
 Replace or clinically verify the brief sample texts, bylines, example dates and NHS links. Check photo usage (photos.txt), privacy and regional medical requirements. Arrange independent security and accessibility testing. Add clinical sign-off records, audit logs, spam protection and data retention controls. Configure newsletter delivery and analytics if needed. Update robots.txt after approval.
+
+## Cloudflare Pages with the existing data
+
+Keep the Workers deployment available during cutover. In Workers & Pages choose Create application, then the Pages option and import KevDes22/healthwise from GitHub. Select main, framework None, root repository directory, build command `npm run build:pages`, output `dist`. Choose healthwise if available. The root wrangler.jsonc is for the original Worker. Pages uses the dashboard bindings and the advanced-mode _worker.js generated in dist.
+
+In production Settings → Bindings, bind DB to the existing D1 database healthwise and MEDIA to the same KV namespace shown on the original Worker (healthwise-media). Under Variables and secrets add ADMIN_KEY as an encrypted runtime secret. Use the same private value for both deployments if you want the same login. Redeploy after binding changes. No schema import or data copy is needed. Keep production resources and secrets out of preview deployments. Until the bindings are configured the site may appear blank.
+
+Verify /, /blog, /conditions, a direct article link and /admin on the assigned Pages URL. Sign in again and confirm a draft and image are visible from the original dashboard. Saved bookmarks are local to each hostname. Keep the original deployment until verification is complete. For local verification PAGES_TEST=1 npm test targets a local Pages server on port 8794 with a separate test D1 schema, KV and the development secret.
