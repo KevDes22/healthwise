@@ -1,3 +1,4 @@
+import { Views, Analytics } from "./Analytics.jsx";
 import React, { useState as state } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -96,7 +97,7 @@ const pages = {
   ],
   privacy: [
     "Privacy",
-    "Saved articles stay on this device. We store contact messages and newsletter requests in our database. Request removal through Contact. Staff sessions use an eight-hour cookie.",
+    "Saved articles stay on this device. We store contact messages and newsletter requests in our database. Request removal through Contact. We measure article views, active time and reading progress with temporary per-article tokens in tab storage and a daily date on this device. We keep aggregate statistics and skip measurement when Global Privacy Control or Do Not Track is enabled. Staff sessions use an eight-hour cookie.",
   ],
   terms: [
     "Terms and medical disclaimer",
@@ -164,6 +165,7 @@ function App({ data }) {
             <h3>{x.title}</h3>
             <span>
               <Clock3 size={15} /> {time(x)}
+              <Views post={x} />
             </span>
           </a>
           {mark(x)}
@@ -334,7 +336,11 @@ function App({ data }) {
             <article>
               <small>{current.topic}</small>
               <h2>{current.title}</h2>
-              {current.author} · {current.date} · {time(current)}{" "}
+              {current.author} · {current.date} · {time(current)}
+              <Views
+                post={current}
+                track={!user && !offline && path.startsWith("blog/")}
+              />{" "}
               {mark(current)}{" "}
               <button
                 onClick={() =>
@@ -347,7 +353,9 @@ function App({ data }) {
               </button>
               <img src={current.image} />
               <p>{current.summary}</p>
-              <Body x={current} />
+              <div id="story">
+                <Body x={current} />
+              </div>
               {/^https:\/\//.test(current.source) && (
                 <a href={current.source}>Further reading ↗</a>
               )}
@@ -523,6 +531,7 @@ function Admin({ user, posts, users, messages, settings }) {
   };
   const tabs = [
     "Dashboard",
+    "Analytics",
     "Articles",
     "Conditions",
     "Pending",
@@ -659,7 +668,9 @@ function Admin({ user, posts, users, messages, settings }) {
         ) : (
           <>
             <h2>{tab}</h2>
-            {tab === "Users" ? (
+            {tab === "Analytics" ? (
+              <Analytics posts={posts} admin={admin} />
+            ) : tab === "Users" ? (
               <>
                 <form
                   onSubmit={form(async (v) => {

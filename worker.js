@@ -1,3 +1,4 @@
+import { ready, record } from "./readings.js";
 import { seed, topics } from "./seed.js";
 const digest = async (s) =>
   Array.from(
@@ -63,7 +64,10 @@ export default {
         ]),
       );
     if (
-      (p === "/api/site" || article || p === "/sitemap.xml") &&
+      (p === "/api/site" ||
+        p === "/api/analytics" ||
+        article ||
+        p === "/sitemap.xml") &&
       r.method === "GET"
     ) {
       const { settings, ...items } = await data();
@@ -152,6 +156,34 @@ export default {
           },
         );
       }
+      if (p === "/api/analytics") {
+        if (!user?.role) return fail();
+        const scoped = posts.filter(
+          (x) => x.type === "Article" && (admin || x.author === user.name),
+        );
+        const ids = new Set(scoped.map((x) => x.id));
+        const rows = await ready(e.DB, () =>
+          all("select * from reading_daily"),
+        );
+        return reply({
+          rows: rows
+            .filter((row) => ids.has(row.id))
+            .map(({ audience, ...row }) =>
+              admin ? { ...row, audience } : row,
+            ),
+          ids: [...ids],
+        });
+      }
+      try {
+        const counts = await ready(e.DB, () =>
+          all("select id,sum(views) as total from reading_daily group by id"),
+        );
+        const map = new Map(counts.map((x) => [x.id, x.total]));
+        for (const post of posts)
+          if (post.type === "Article") post.views = map.get(post.id) || 0;
+      } catch {
+        console.warn("Article counts unavailable");
+      }
       return reply({
         user,
         posts,
@@ -182,6 +214,14 @@ export default {
     )
       return fail();
     const x = await r.json();
+    if (p === "/api/read") {
+      if (user || !/^post[a-f0-9]{1,40}$/.test(x?.id)) return fail();
+      const stored = await q("select json from data where id=?", x.id).first();
+      const post = stored
+        ? JSON.parse(stored.json)
+        : seed.find((v) => v.id === x.id);
+      return record({ db: e.DB, q, now, r, x, post, reply, fail });
+    }
     if (["/api/login", "/api/message"].includes(p)) {
       const ip =
         (r.headers.get("cf-connecting-ip") || "local") +
@@ -267,6 +307,7 @@ export default {
           x.featured)
       )
         return fail();
+      delete x.views;
       if (!editor || !x.author) x.author = user.name;
       x.date = new Date().toISOString().slice(0, 10);
     } else return fail();

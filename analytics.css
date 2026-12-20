@@ -1,0 +1,91 @@
+.reads {
+  display: inline-flex;
+  vertical-align: middle;
+  gap: 5px;
+  margin-left: 10px;
+}
+.analytics {
+  color: #18433f;
+  font-size: 14px;
+}
+.analytics .totals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.totals div {
+  padding: 16px;
+  border-radius: 14px;
+  background: #e5f6ef;
+}
+.totals strong {
+  display: block;
+  font-size: clamp(19px, 2vw, 29px);
+  letter-spacing: -0.04em;
+  margin-top: 4px;
+}
+.plot {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #dce7e4;
+  border-radius: 18px;
+}
+.plot .totals div {
+  background: #f5f8f8;
+}
+.analytics select {
+  width: auto;
+  max-width: 53%;
+  font-size: 14px;
+  padding: 10px;
+}
+.bars {
+  height: 155px;
+  display: flex;
+  justify-content: center;
+  background: repeating-linear-gradient(#dae9e6 0 1px, transparent 1px 25%);
+}
+.bars button {
+  flex: 1;
+  align-items: end;
+  max-width: 56px;
+}
+.bars i {
+  width: 90%;
+  border-radius: 5px 5px 0 0;
+  background: #008575;
+}
+.bars button:is(:hover, :focus) i {
+  background: #da7633;
+}
+.analytics table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  white-space: nowrap;
+}
+.analytics td,
+.analytics th {
+  padding: 14px 10px;
+  border-bottom: 1px solid #deeae6;
+}
+.analytics :is(td, th):first-child {
+  text-align: left;
+  white-space: normal;
+  min-width: 170px;
+}
+.analytics p {
+  color: #52706b;
+  line-height: 1.6;
+}
+@media (max-width: 900px) {
+  .analytics .totals {
+    grid-template-columns: 1fr 1fr;
+  }
+  .plot {
+    padding: 10px;
+  }
+  .totals div {
+    padding: 10px;
+  }
+}

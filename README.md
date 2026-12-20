@@ -48,3 +48,11 @@ Keep the Workers deployment available during cutover. In Workers & Pages choose 
 In production Settings → Bindings, bind DB to the existing D1 database healthwise and MEDIA to the same KV namespace shown on the original Worker (healthwise-media). Under Variables and secrets add ADMIN_KEY as an encrypted runtime secret. Use the same private value for both deployments if you want the same login. Redeploy after binding changes. No schema import or data copy is needed. Keep production resources and secrets out of preview deployments. Until the bindings are configured the site may appear blank.
 
 Verify /, /blog, /conditions, a direct article link and /admin on the assigned Pages URL. Sign in again and confirm a draft and image are visible from the original dashboard. Saved bookmarks are local to each hostname. Keep the original deployment until verification is complete. For local verification PAGES_TEST=1 npm test targets a local Pages server on port 8794 with a separate test D1 schema, KV and the development secret.
+
+## Readership
+
+Sign in at /admin and choose Analytics. Admin sees all authors. Other staff see only posts credited to their own username, so keep author names consistent. Figures use current article labels and omit deleted posts. Both deployments contribute if they share D1. No historical data is inferred. D1 creates reading_daily and reading_visit automatically on first use.
+
+Views count foreground article opens in JavaScript, deduplicated within the same tab for 30 minutes. Daily visitors use one first-view marker per browser and hostname each UTC day. Article-specific random keys avoid a shared visitor identifier. Active time pauses in hidden or unfocused tabs and after one minute idle. Progress checkpoints at 15 seconds, every 30 seconds and on page exit are best effort. Reading time is capped at 30 minutes per visit. Refreshes reuse the highest checkpoint. D1 opportunistically clears visit keys older than one hour on subsequent traffic. Daily totals persist. These client reports can miss visits or be inflated. Monitor D1 usage as traffic grows.
+
+Run node analytics-test.mjs against the isolated local Pages test setup above.
