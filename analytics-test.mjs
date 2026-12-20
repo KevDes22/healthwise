@@ -22,10 +22,24 @@ try {
     (await get("site")).posts.find((x) => x.id === "post0");
   const before = (await article()).views;
   console.log("baseline", before);
+  let dropped = false;
+  await p.route("**/api/read", async (route) => {
+    if (!dropped) {
+      dropped = true;
+      return route.abort();
+    }
+    await route.continue();
+  });
+  const checkpoint = p.waitForRequest(
+    (r) => r.url().endsWith("/api/read") && r.postDataJSON().seconds === 5,
+    { timeout: 9000 },
+  );
   await p.goto(base + "/blog/post0-small-habits-for-a-healthier-life");
   await p.waitForSelector("article .reads");
   await p.locator("#story").scrollIntoViewIfNeeded();
-  await p.waitForTimeout(16500);
+  const event = (await checkpoint).postDataJSON();
+  assert.equal((await send("read", event)).status(), 200);
+  assert(dropped);
   await p.reload();
   await p.waitForSelector("article .reads");
   assert.equal((await article()).views, before + 1);
@@ -43,7 +57,7 @@ try {
   const report = await get("analytics");
   const row = report.rows.find((x) => x.id === "post0");
   console.log(row);
-  assert(row.completed && row.engaged && row.seconds >= 15);
+  assert(row.completed && row.engaged && row.seconds >= 5);
   await p.goto(base + "/admin");
   await p.getByText("Analytics", { exact: true }).click();
   await p.waitForSelector(".bars");

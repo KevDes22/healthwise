@@ -26,12 +26,16 @@ export function Views({ post, track = false }) {
     const inputs = ["scroll", "pointerdown", "keydown", "pointermove"];
     function send(first = false) {
       last = seconds;
-      fetch("/api/read", {
-        method: "POST",
-        keepalive: true,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: post.id, token, seconds, end, first }),
-      })
+      const body = JSON.stringify({ id: post.id, token, seconds, end, first });
+      const submit = () =>
+        fetch("/api/read", {
+          method: "POST",
+          keepalive: true,
+          headers: { "Content-Type": "application/json" },
+          body,
+        });
+      submit()
+        .then((r) => (r.status >= 500 ? submit() : r), submit)
         .then((r) => (r.ok ? r.json() : {}))
         .then((x) => {
           if (Number.isFinite(x.views)) set(x.views);
@@ -39,7 +43,7 @@ export function Views({ post, track = false }) {
         .catch(() => {});
     }
     function start() {
-      if (started || document.hidden || !document.hasFocus()) return;
+      if (started || document.hidden) return;
       started = true;
       active();
       let first = false;
@@ -74,7 +78,7 @@ export function Views({ post, track = false }) {
           rect.top + rect.height * 0.9 <= innerHeight;
         const changed = !end && reached;
         if (reached) end = true;
-        if (seconds === 15 || seconds % 30 === 0 || (changed && seconds >= 15))
+        if (seconds === 5 || seconds % 30 === 0 || (changed && seconds >= 5))
           send();
       }, 1000);
     }
@@ -325,7 +329,7 @@ export function Analytics({ posts, admin }) {
       <p>
         Tracking starts at deployment. Refreshes in the same tab within 30
         minutes count once. Staff sessions and common bots are excluded. Engaged
-        reads reach 15 active seconds. Completed reads also reach 90% of the
+        reads reach 5 active seconds. Completed reads also reach 90% of the
         text. These are estimates of attention.
       </p>
       {admin && (

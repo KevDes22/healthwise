@@ -40,21 +40,23 @@ export async function record({ db, q, now, r, x, post, reply, fail }) {
     day = new Date(now).toISOString().slice(0, 10);
   const batch = [];
   if (x.seconds === 0) {
-    // changes() observes the preceding INSERT in the same D1 transaction.
+    // Test the visit key before inserting it within one atomic D1 batch.
     batch.push(
+      q(
+        `INSERT INTO reading_daily SELECT ?,?,1,0,0,0,?
+          WHERE NOT EXISTS (SELECT 1 FROM reading_visit WHERE token=?)
+          ON CONFLICT(id,day) DO UPDATE SET views=views+1,audience=audience+excluded.audience`,
+        id,
+        day,
+        Number(x.first === true),
+        token,
+      ),
       q(
         "INSERT OR IGNORE INTO reading_visit VALUES(?,?,?,?,0,0)",
         token,
         id,
         day,
         now,
-      ),
-      q(
-        `INSERT INTO reading_daily SELECT ?,?,1,0,0,0,? WHERE changes()=1
- ON CONFLICT(id,day) DO UPDATE SET views=views+1,audience=audience+excluded.audience`,
-        id,
-        day,
-        Number(x.first === true),
       ),
     );
     if (Math.random() < 0.05)
@@ -63,11 +65,11 @@ export async function record({ db, q, now, r, x, post, reply, fail }) {
       );
   } else {
     const s = x.seconds,
-      c = Number(s >= 15 && x.end === true);
+      c = Number(s >= 5 && x.end === true);
     batch.push(
       q(
         `UPDATE reading_daily SET
- engaged=engaged+(v.seconds<15 AND ?>=15),
+ engaged=engaged+(v.seconds<5 AND ?>=5),
  completed=reading_daily.completed+(v.completed=0 AND ?=1),
  seconds=reading_daily.seconds+?-v.seconds
  FROM reading_visit v WHERE v.token=? AND v.id=? AND reading_daily.id=v.id AND reading_daily.day=v.day AND v.seconds<=? AND v.started<=? AND v.started>=?`,
