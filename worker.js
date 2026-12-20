@@ -29,11 +29,14 @@ export default {
         }),
       fail = () => reply("Access denied or invalid input", 403);
     if (p.startsWith("/media/")) {
-      const f = await e.MEDIA.get(p.slice(7));
-      return f
-        ? new Response(f.body, {
+      if (!/^\/media\/[0-9a-f-]{36}$/.test(p))
+        return new Response(null, { status: 404 });
+      const f = await e.MEDIA.getWithMetadata(p.slice(7), "stream");
+      return f.value
+        ? new Response(f.value, {
             headers: {
-              "Content-Type": f.httpMetadata.contentType,
+              "Content-Type": f.metadata.contentType,
+              "Cache-Control": "public, max-age=86400, immutable",
               "X-Content-Type-Options": "nosniff",
               "Content-Security-Policy": "default-src 'none'; sandbox",
             },
@@ -163,11 +166,14 @@ export default {
       const type = r.headers.get("content-type");
       if (
         !["image/jpeg", "image/png", "image/webp"].includes(type) ||
-        !(Number(r.headers.get("content-length")) <= 5000000)
+        !(
+          Number(r.headers.get("content-length")) > 0 &&
+          Number(r.headers.get("content-length")) <= 5000000
+        )
       )
         return fail();
       const id = crypto.randomUUID();
-      await e.MEDIA.put(id, r.body, { httpMetadata: { contentType: type } });
+      await e.MEDIA.put(id, r.body, { metadata: { contentType: type } });
       return reply("/media/" + id);
     }
     if (

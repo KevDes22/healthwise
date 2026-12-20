@@ -11,7 +11,7 @@ echo ADMIN_KEY=$(openssl rand -hex 32) > .dev.vars
 npm run dev
 ```
 
-Visit http://localhost:8787 and /admin. Sign in as admin with the value after ADMIN_KEY= in .dev.vars. Keep that file private. Local Workers uses local D1 and R2. Use npm test with the local server running and Chromium at /usr/bin/chromium. The test creates a temporary user and story and removes them on success. Run node preview.mjs after npm run build to export a read-only snapshot of the sample library in the parent directory.
+Visit http://localhost:8787 and /admin. Sign in as admin with the value after ADMIN_KEY= in .dev.vars. Keep that file private. Local Workers uses local D1 and Workers KV. Use npm test with the local server running and Chromium at /usr/bin/chromium. The test creates a temporary user and story and removes them on success. Run node preview.mjs after npm run build to export a read-only snapshot of the sample library in the parent directory.
 
 ## Staff guide
 
@@ -19,15 +19,14 @@ Under Users, create a Blogger or Editor and securely share the generated key onc
 
 ## Cloudflare
 
-Use a private GitHub repository. Never commit .dev.vars or an API token. Authenticate Wrangler with your Cloudflare account. Enable R2 and review pricing first.
+Use a private GitHub repository. Never commit .dev.vars or an API token. Authenticate Wrangler with your Cloudflare account. Wrangler can provision the MEDIA KV namespace during deployment. If pre-creating a namespace, set its id in kv_namespaces before deploying. Newly uploaded covers can take a minute or longer to appear in other regions.
 
 ```sh
 npx wrangler login
 npx wrangler d1 create healthwise
-npx wrangler r2 bucket create healthwise-media
 ```
 
-Replace the placeholder database_id in wrangler.jsonc with the returned ID. For management review restrict access through Cloudflare Access on a protected hostname and disable public workers.dev routes before exposing review content. robots.txt discourages indexing but does not secure a site.
+Verify the configured database_id in wrangler.jsonc with the returned ID. For management review restrict access through Cloudflare Access on a protected hostname and disable public workers.dev routes before exposing review content. robots.txt discourages indexing but does not secure a site.
 
 ```sh
 npm run build
@@ -36,7 +35,7 @@ npx wrangler secret put ADMIN_KEY
 npx wrangler deploy
 ```
 
-Use a new random 32-byte production key. For automatic deployment connect the GitHub repository in Workers Builds, select main, use npm run build and npx wrangler deploy. Test guest and staff access on the target domain. Export D1 with wrangler d1 export healthwise --remote --output=/secure/path/backup.sql and back up R2 separately before changes.
+Use a new random 32-byte production key. For automatic deployment connect the GitHub repository in Workers Builds, select main, use npm run build and npx wrangler deploy. Test guest and staff access on the target domain. Export D1 with wrangler d1 export healthwise --remote --output=/secure/path/backup.sql and back up KV separately before changes.
 
 ## Before public release
 

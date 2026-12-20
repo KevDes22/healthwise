@@ -20,6 +20,20 @@ await p.fill(
 );
 await p.click("form button");
 await p.waitForSelector("aside");
+const base = "http://localhost:8787";
+const image = fs.readFileSync("public/0.webp");
+const upload = await p.request.post(base + "/api/upload", {
+  data: image,
+  headers: { Origin: base, "Content-Type": "image/webp" },
+});
+if (!upload.ok()) throw Error("Upload failed: " + upload.status());
+const media = await fetch(base + (await upload.json()));
+if (
+  media.headers.get("content-type") !== "image/webp" ||
+  !image.equals(Buffer.from(await media.arrayBuffer()))
+)
+  throw Error("KV round trip failed");
+console.log("KV image upload and guest download passed");
 const run = await p.evaluate(async () => {
   async function send(action, data, status = 200) {
     const r = await fetch("/api/" + action, {

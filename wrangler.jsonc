@@ -15,5 +15,5 @@
       "database_id": "2e6c1dfe-32a4-47c5-8df4-3269ccb35de6",
     },
   ],
-  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "healthwise-media" }],
+  "kv_namespaces": [{ "binding": "MEDIA" }],
 }
