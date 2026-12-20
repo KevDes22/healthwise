@@ -12,7 +12,7 @@
     {
       "binding": "DB",
       "database_name": "healthwise",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "2e6c1dfe-32a4-47c5-8df4-3269ccb35de6",
     },
   ],
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "healthwise-media" }],
