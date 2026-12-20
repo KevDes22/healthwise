@@ -28,6 +28,13 @@ fs.writeFileSync(
   read("index.html")
     .replace(/<link[^>]+>/, () => "<style>" + css + "</style>")
     .replace(
+      /<link rel="icon"[^>]+>\s*<link rel="icon"[^>]+>/,
+      () =>
+        '<link rel="icon" href="' +
+        encode("favicon.svg", "image/svg+xml") +
+        '" />',
+    )
+    .replace(
       '<script src="/app.js">',
       () => "<script>" + script.replace(/<\/script/gi, "<\\/script"),
     ),
